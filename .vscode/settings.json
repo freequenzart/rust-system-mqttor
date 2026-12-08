@@ -1,0 +1,14 @@
+{
+  "[rust]": {
+    "editor.defaultFormatter": "rust-lang.rust-analyzer",
+    "editor.formatOnSave": true
+  },
+  "rust-analyzer.check.command": "clippy",
+  "rust-analyzer.server.extraEnv": {
+    "PATH": "${env:USERPROFILE}\\.cargo\\bin;${env:LOCALAPPDATA}\\RustSystemMQTTor\\toolchains\\llvm-mingw-20261202-ucrt-x86_64\\bin;${env:PATH}"
+  },
+  "terminal.integrated.env.windows": {
+    "PATH": "${env:USERPROFILE}\\.cargo\\bin;${env:LOCALAPPDATA}\\RustSystemMQTTor\\toolchains\\llvm-mingw-20261202-ucrt-x86_64\\bin;${env:PATH}"
+  },
+  "files.exclude": { "target": true }
+}

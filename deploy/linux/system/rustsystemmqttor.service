@@ -1,0 +1,34 @@
+[Unit]
+Description=RustSystemMQTTor system telemetry
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/etc/rustsystemmqttor/config.toml
+
+[Service]
+Type=simple
+User=rustsystemmqttor
+Group=rustsystemmqttor
+ExecStart=/usr/local/bin/rustsystemmqttor --config /etc/rustsystemmqttor/config.toml run --headless
+ExecReload=/bin/kill -HUP $MAINPID
+Environment=HOME=/var/lib/rustsystemmqttor
+EnvironmentFile=-/etc/rustsystemmqttor/environment
+RuntimeDirectory=rustsystemmqttor
+RuntimeDirectoryMode=0700
+StateDirectory=rustsystemmqttor
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=15
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+
+[Install]
+WantedBy=multi-user.target

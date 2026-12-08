@@ -1,0 +1,5 @@
+/target/
+/.tools/
+/config.toml
+*.log
+*.log.*

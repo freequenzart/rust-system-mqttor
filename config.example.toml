@@ -1,0 +1,26 @@
+enabled = false
+device_id = "rsmm_my_pc"
+device_name = "My Windows PC"
+interval_seconds = 30
+
+[mqtt]
+host = "homeassistant.local"
+port = 1883
+username = "mqtt_user"
+password = ""
+password_env = ""
+tls = false
+topic_prefix = "rustsystemmqttor"
+# For TLS: tls = true, usually port = 8883.
+# Optional PEM CA certificate, absolute path:
+# ca_file = 'C:\Users\Name\certs\broker-ca.pem'
+# Optional instead of password: password_env = "RSMM_MQTT_PASSWORD"
+
+[home_assistant]
+discovery = true
+discovery_prefix = "homeassistant"
+status_topic = "homeassistant/status"
+
+[temperature]
+label_contains = ""
+libre_hardware_monitor = false

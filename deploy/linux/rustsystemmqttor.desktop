@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=RustSystemMQTTor
+Comment=System telemetry for Home Assistant
+Comment[de]=Systemtelemetrie für Home Assistant
+Exec=rustsystemmqttor
+Icon=rustsystemmqttor
+Terminal=false
+Categories=System;Monitor;
+Actions=Settings;
+
+[Desktop Action Settings]
+Name=Settings
+Name[de]=Einstellungen
+Exec=rustsystemmqttor settings

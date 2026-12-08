@@ -1,0 +1,16 @@
+[Unit]
+Description=RustSystemMQTTor user telemetry
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/rustsystemmqttor run --headless
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=15
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
