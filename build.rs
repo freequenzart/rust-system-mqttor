@@ -6,14 +6,14 @@ use image::{
 use std::{fs::File, path::PathBuf};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    println!("cargo:rerun-if-changed=Gemini_Generated_Image_b2nn85b2nn85b2nn.jpeg");
+    println!("cargo:rerun-if-changed=app_icon_vision.jpeg");
     println!("cargo:rerun-if-changed=assets/settings.rc");
     let windows = std::env::var("CARGO_CFG_TARGET_OS")? == "windows";
     if !windows && std::env::var_os("CARGO_FEATURE_DESKTOP").is_none() {
         return Ok(());
     }
     let output = PathBuf::from(std::env::var_os("OUT_DIR").ok_or("OUT_DIR missing")?);
-    let source = image::open("Gemini_Generated_Image_b2nn85b2nn85b2nn.jpeg")?;
+    let source = image::open("app_icon_vision.jpeg")?;
     let side = source.width().min(source.height());
     let mut artwork = source
         .crop_imm(side / 6, side / 6, side * 2 / 3, side * 2 / 3)
